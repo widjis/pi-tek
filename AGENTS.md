@@ -1,163 +1,208 @@
-# Development Rules
+# Pi-Tek Agent Working Rules
 
-## Conversational Style
+## Purpose
 
-- Keep answers short and concise
-- No emojis in commits, issues, PR comments, or code
-- No fluff or cheerful filler text (e.g., "Thanks @user" not "Thanks so much @user!")
-- Technical prose only, be direct
-- When the user asks a question, answer it first before making edits or running implementation commands.
-- When responding to user feedback or an analysis, explicitly say whether you agree or disagree before saying what you changed.
+This file defines how AI agents work in the Pi-Tek repository. It keeps planning, implementation, verification, documentation, and Git operations consistent across sessions.
+
+Pi-Tek is an independent product. The repository currently contains code inherited from Pi, but Pi is only the first runtime foundation and must remain behind Pi-Tek-owned contracts.
+
+## Repository Entry Points
+
+Read these before non-trivial work:
+
+1. [README.md](README.md) for repository orientation.
+2. [docs/README.md](docs/README.md) for the documentation map.
+3. [docs/00-vision.md](docs/00-vision.md) for product scope and principles.
+4. [docs/10-implementation-roadmap.md](docs/10-implementation-roadmap.md) for active delivery phases.
+5. The subsystem specifications and ADRs relevant to the task.
+
+The docs directory is the source of truth for product scope, workflow, architecture, platform contracts, and major decisions. Do not implement from assumptions when a documented source exists.
+
+## Instruction Precedence
+
+When instructions conflict, use this order:
+
+1. Explicit user direction.
+2. Accepted ADRs.
+3. Numbered Pi-Tek specifications under docs.
+4. The development roadmap.
+5. This file.
+6. Existing implementation details.
+
+If two authoritative documents conflict, stop implementation, identify the conflict, propose the smallest clarification, and wait for direction or update the documents first.
+
+## Standard Work Sequence
+
+For non-trivial feature, architecture, or product work:
+
+1. Identify the relevant roadmap phase.
+2. Read the source documents referenced by that phase.
+3. Inspect the affected implementation and tests in full.
+4. Confirm scope, constraints, trust boundaries, and open questions.
+5. Implement only the agreed scope.
+6. Run focused verification, including an important failure path.
+7. Update affected specifications, ADRs, API contracts, and roadmap evidence.
+8. Review the complete diff and report the result.
+
+Small fixes, security patches, maintenance, and documentation corrections do not require an artificial roadmap phase, but they still require relevant source review and proportionate verification.
+
+## Response Behavior
+
+When starting substantial work:
+
+- state the relevant phase or explain why no phase applies;
+- name the source documents being used;
+- identify material ambiguity before implementation.
+
+When finishing:
+
+- summarize changed implementation and documentation;
+- state verification performed and its result;
+- state whether API contracts, data contracts, or roadmap status changed;
+- identify remaining risks or open questions;
+- never claim completion when required verification did not run.
+
+Keep responses concise, direct, and technical. Answer a user's question before running implementation commands. When responding to feedback or analysis, explicitly state agreement or disagreement before describing changes.
+
+## Documentation Control
+
+- Documentation is written in English.
+- README.md is the repository entry point, not the detailed product specification.
+- Numbered documents under docs are authoritative platform specifications.
+- Major architectural decisions require an ADR under docs/ADR.
+- Do not duplicate an existing source of truth under a different filename.
+- Update workflow, approval, state, user-visible behavior, or security documentation in the same work item as the change.
+- Record unresolved material ambiguity in the relevant specification or a future open-questions register.
+
+## API and Data Contracts
+
+- Every backend change requires an explicit API-contract impact review.
+- When docs/openapi.yaml exists, changes to routes, payloads, headers, authentication, validation, status codes, or integration behavior update it in the same work item.
+- Until an OpenAPI document exists, do not invent one for work that does not define an HTTP contract.
+- Database schema changes require a versioned migration and synchronized schema documentation once persistence implementation begins.
+- Runtime events, plugin schemas, and persisted records are versioned contracts.
+- Do not defer known contract documentation to an unspecified cleanup task.
+
+## Definition of Done
+
+A task is complete only when:
+
+- the agreed implementation or document change is complete;
+- relevant source-of-truth documents are synchronized;
+- applicable API and data contracts are synchronized;
+- focused verification and a meaningful failure path have passed;
+- verification evidence is reported;
+- roadmap status reflects reality when the task belongs to a roadmap phase;
+- unresolved risks are explicitly recorded.
+
+## Architecture Invariants
+
+- Pi-Tek domain and application code depend on Pi-Tek contracts.
+- Pi, model providers, channels, databases, and telemetry backends are adapters.
+- Plugin contracts never expose Pi-specific types.
+- The model may propose an action but never authorizes it.
+- Trusted actor identity comes from server context, not model arguments.
+- Missing policy decisions fail closed.
+- Search indexes and embeddings are derived data, never authorization truth.
+- Secrets do not enter prompts, logs, fixtures, or audit payloads.
 
 ## Code Quality
 
-- Read files in full before wide-ranging changes, before editing files you have not fully inspected, and when asked to investigate or audit. Do not rely on search snippets for broad changes.
-- No `any` unless absolutely necessary.
-- Inline single-line helpers that have only one call site.
-- Check node_modules for external API types; don't guess.
-- **No inline imports** (`await import()`, `import("pkg").Type`, dynamic type imports). Top-level imports only.
-- Never remove or downgrade code to fix type errors from outdated deps; upgrade the dep instead.
-- Use only erasable TypeScript syntax (Node strip-only mode) in code checked by the root config (`packages/*/src`, `packages/*/test`, `packages/coding-agent/examples`): no parameter properties, `enum`, `namespace`/`module`, `import =`, `export =`, or other constructs needing JS emit. Use explicit fields with constructor assignments.
-- Always ask before removing functionality or code that appears intentional.
-- Do not preserve backward compatibility unless the user asks for it.
-- Never hardcode key checks (e.g. `matchesKey(keyData, "ctrl+x")`). Add defaults to `DEFAULT_EDITOR_KEYBINDINGS` or `DEFAULT_APP_KEYBINDINGS` so they stay configurable.
-- Never modify `packages/ai/src/models.generated.ts` directly; update `packages/ai/scripts/generate-models.ts` instead, then regenerate. Including the resulting `models.generated.ts` diff is always OK, even if regeneration includes unrelated upstream model metadata changes.
+- Read files in full before wide-ranging changes or editing unfamiliar files.
+- TypeScript uses strict, erasable syntax in code checked by the root configuration.
+- Avoid any unless necessary and locally justified.
+- Use top-level static imports; do not use inline or dynamic type imports.
+- Check installed dependency types rather than guessing external APIs.
+- Validate every boundary input.
+- Use typed failures; do not disguise errors as successful tool output.
+- External calls have cancellation and timeouts.
+- Writes are idempotent or explicitly non-retryable.
+- Ask before removing intentional functionality.
+- Do not add backward compatibility unless requested.
 
-## Commands
+## Verification
 
-- After code changes (not docs): `npm run check` (full output, no tail). Fix all errors, warnings, and infos before committing. Does not run tests.
-- Never run `npm run build` or `npm test` unless requested by the user.
-- Never run the full vitest suite directly: it includes e2e tests that activate when endpoint/auth env vars are present. For all non-e2e tests, run `./test.sh` from the repo root. Otherwise run specific tests from the package root: `node ../../node_modules/vitest/dist/cli.js --run test/specific.test.ts`.
-- If you create or modify a test file, run it and iterate on test or implementation until it passes.
-- For `packages/coding-agent/test/suite/`, use `test/suite/harness.ts` + the faux provider. No real provider APIs, keys, or paid tokens.
-- Put issue-specific regressions under `packages/coding-agent/test/suite/regressions/` named `<issue-number>-<short-slug>.test.ts`.
-- For ad-hoc scripts, `write` them to a temp file (e.g. `/tmp`), run, edit if needed, remove when done. Don't embed multi-line scripts in `bash` commands.
+After code changes, run the narrowest relevant tests and then the repository check required by the affected package.
+
+Current inherited repository commands:
+
+- npm run check performs formatting, linting, and type checking.
+- Do not run npm run build or the broad npm test command unless the user requests it or the task explicitly requires it.
+- Use ./test.sh for the inherited non-e2e suite.
+- Run specific Vitest files from their package when focused verification is sufficient.
+- If a test file is created or changed, run it and iterate until it passes.
+- Model behavior tests use fake providers unless a separate evaluation explicitly requires a live provider.
+
+Verification evidence should identify the command or check, the covered behavior, and the result. Documentation-only changes require link, structure, and consistency checks rather than the code suite.
+
+## Dependency and Installation Security
+
+- Treat dependency and lockfile changes as reviewed code.
+- Keep direct external dependencies pinned exactly while the inherited repository tooling requires it.
+- Install with scripts disabled unless lifecycle scripts are explicitly reviewed and authorized.
+- Use npm install --ignore-scripts for local hydration and npm ci --ignore-scripts for clean installation.
+- Refresh package-lock.json with npm install --package-lock-only --ignore-scripts when dependency metadata changes.
+- Never bypass inherited lockfile or shrinkwrap safeguards silently.
+- Read release notes before updating security-sensitive or foundational dependencies.
+
+## Git Safety
+
+Multiple agents or sessions may share this worktree.
+
+- Change, stage, and commit only files owned by the current task.
+- Preserve unrelated staged, unstaged, and untracked changes.
+- Stage explicit paths only; never stage the whole repository.
+- Inspect Git status and the final diff before committing.
 - Never commit unless the user asks.
+- Never rewrite published history.
+- Never force-push.
+- Never use destructive reset, checkout, clean, stash, or no-verify operations to bypass state or checks.
+- Resolve conflicts only in files changed by the current task; otherwise stop and ask.
 
-## Dependency and Install Security
+Commit messages use:
 
-- Treat npm dep and lockfile changes as reviewed code. Direct external deps stay pinned to exact versions.
-- When updating `undici`, you MUST read its changelog/release notes for the target version and evaluate whether any changes may affect functionality before applying the update.
-- Hydrate/update locally with `npm install --ignore-scripts`; clean/CI-style with `npm ci --ignore-scripts`. Don't run lifecycle scripts unless the user asks.
-- If dep metadata changes, refresh `package-lock.json` with `npm install --package-lock-only --ignore-scripts`.
-- If `packages/coding-agent/npm-shrinkwrap.json` needs regen, run `node scripts/generate-coding-agent-shrinkwrap.mjs` (verify with `--check` or `npm run check`). New deps with lifecycle scripts require review and an explicit allowlist entry in that script; never add one silently.
-- Pre-commit blocks lockfile commits unless `PI_ALLOW_LOCKFILE_CHANGE=1`. Don't bypass unless the user wants the lockfile change committed.
+~~~text
+feat(scope): concise description
+fix(scope): concise description
+docs(scope): concise description
+~~~
 
-## Git
+Use pi-tek or the affected Pi-Tek subsystem as scope. Existing inherited package scopes may be used while those packages remain.
 
-Multiple pi sessions may be running in this cwd at the same time, each modifying different files. Git operations that touch unstaged, staged, or untracked files outside your own changes will stomp on other sessions' work. Follow these rules:
+## Pull Requests and Issues
 
-Committing:
+- Inspect pull requests without switching the shared worktree unless explicitly requested.
+- Keep comments concise and technical.
+- Use explicit issue-closing keywords in commits when requested.
+- Describe source documents, contract impact, verification, and migration impact in Pi-Tek pull requests.
+- Do not retain inherited Pi labels, contributor gates, or AI disclaimers unless the Pi-Tek repository explicitly configures them.
 
-- Only commit files YOU changed in THIS session.
-- Stage explicit paths (`git add <path1> <path2>`); never `git add -A` / `git add .`.
-- Before committing, run `git status` and verify you are only staging your files.
-- `packages/ai/src/models.generated.ts` may always be included alongside your files.
-- Message format: `{feat,fix,docs}[(ai,tui,agent,coding-agent)]: <commit message> (optionally multiple lines)`. Message is informative and concise.
+## Inherited Pi Code
 
-Never run (destroys other agents' work or bypasses checks):
+The existing packages for AI providers, agent runtime, coding agent, TUI, telemetry, protocol, client, server, and session backends originate from Pi.
 
-- `git reset --hard`, `git checkout .`, `git clean -fd`, `git stash`, `git add -A`, `git add .`, `git commit --no-verify`.
+While inherited packages remain:
 
-If rebase conflicts occur:
+- preserve their licensing and attribution;
+- follow package-specific tests and generated-file rules;
+- never edit packages/ai/src/models.generated.ts directly; edit its generator and regenerate;
+- use the coding-agent fake-provider harness for coding-agent agent tests;
+- preserve configurable keybindings rather than hardcoding key checks;
+- treat upstream changes as candidates for selective adoption, not automatic merges.
 
-- Resolve conflicts only in files you modified.
-- If a conflict is in a file you did not modify, abort and ask the user.
-- Never force push.
+Pi-specific release automation, npm publishing, package labels, contributor gates, and upstream announcement workflows are not Pi-Tek policy. Do not run them unless the user explicitly requests maintenance or release of the inherited Pi distribution.
 
-## Issues and PRs
+## Upstream Adoption
 
-See `CONTRIBUTING.md` for the contributor gate (auto-close workflows, `lgtm`/`lgtmi`, quality bar).
+The upstream remote is a reviewed source, not Pi-Tek's release branch.
 
-When reviewing PRs:
-
-- Do not run `gh pr checkout`, `git switch`, or otherwise move the worktree to the PR branch unless the user explicitly asks.
-- Use `gh pr view`, `gh pr diff`, `gh api`, and local `git show`/`git diff` against fetched refs to inspect PR metadata, commits, and patches without changing branches.
-- If you need PR file contents, fetch/read them into temporary files or use `git show <ref>:<path>` without switching branches.
-
-When creating issues:
-
-- Add `pkg:*` labels for affected packages (`pkg:agent`, `pkg:ai`, `pkg:coding-agent`, `pkg:tui`); use all that apply.
-
-When posting issue/PR comments:
-
-- Write the comment to a temp file and post with `gh issue/pr comment --body-file` (never multi-line markdown via `--body`).
-- Keep comments concise, technical, in the user's tone.
-- End every AI-posted comment with the AI-generated disclaimer line specified by the originating prompt (e.g. `This comment is AI-generated by `/wr``).
-
-When closing issues via commit:
-
-- Include `fixes #<number>` or `closes #<number>` in the message so merging auto-closes the issue. For multiple issues, repeat the keyword per issue (`closes #1, closes #2`); a shared keyword (`closes #1, #2`) only closes the first.
-
-## Testing pi Interactive Mode with tmux
-
-Run the TUI in a controlled terminal (from the repo root):
-
-```bash
-tmux new-session -d -s pi-test -x 80 -y 24
-tmux send-keys -t pi-test "./pi-test.sh" Enter
-sleep 3 && tmux capture-pane -t pi-test -p     # capture after startup
-tmux send-keys -t pi-test "your prompt here" Enter
-tmux send-keys -t pi-test Escape               # special keys (also C-o for ctrl+o, etc.)
-tmux kill-session -t pi-test
-```
-
-## Changelog
-
-Location: `packages/*/CHANGELOG.md` (one per package).
-
-Sections under `## [Unreleased]`: `### Breaking Changes` (API changes requiring migration), `### Added`, `### Changed`, `### Fixed`, `### Removed`.
-
-Rules:
-
-- All new entries go under `## [Unreleased]`. Read the full section first and append to existing subsections; never duplicate them.
-- Released version sections (e.g. `## [0.12.2]`) are immutable; never modify them.
-
-Attribution:
-
-- Internal (from issues): `Fixed foo bar ([#123](https://github.com/earendil-works/pi-mono/issues/123))`
-- External contributions: `Added feature X ([#456](https://github.com/earendil-works/pi-mono/pull/456) by [@username](https://github.com/username))`
-
-## Releasing
-
-**Lockstep versioning**: all packages share one version; every release updates all together. `patch` = fixes + additions, `minor` = breaking changes. No major releases.
-
-1. **Update CHANGELOGs**: ask the user whether they ran the `/cl` prompt on the latest commit on `main`. If not, they must run `/cl` first to audit and update each package's `[Unreleased]` section before releasing.
-
-2. **Local smoke test**: build an unpublished release and smoke test from outside the repo (so it can't resolve workspace files):
-   ```bash
-   npm run release:local -- --out /tmp/pi-local-release --force
-   cd /tmp
-
-   # Node package install smoke tests
-   /tmp/pi-local-release/node/pi --help
-   /tmp/pi-local-release/node/pi --version
-   /tmp/pi-local-release/node/pi --list-models
-   /tmp/pi-local-release/node/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/node/pi
-
-   # Bun binary smoke tests
-   /tmp/pi-local-release/bun/pi --help
-   /tmp/pi-local-release/bun/pi --version
-   /tmp/pi-local-release/bun/pi --list-models
-   /tmp/pi-local-release/bun/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/bun/pi
-   ```
-   Verify both Node and Bun startup, model/account listing, interactive startup, and at least one real prompt with the intended default provider. The bare commands `/tmp/pi-local-release/node/pi` and `/tmp/pi-local-release/bun/pi` start interactive mode; run each in tmux, submit a prompt, and wait for the model reply before considering the interactive smoke test passed. Failures are release blockers unless the user explicitly accepts the risk.
-
-3. **Run the release script**:
-   ```bash
-   PI_ALLOW_LOCKFILE_CHANGE=1 npm_config_min_release_age=0 npm run release:patch    # fixes + additions
-   PI_ALLOW_LOCKFILE_CHANGE=1 npm_config_min_release_age=0 npm run release:minor    # breaking changes
-   ```
-   Use `npm_config_min_release_age=0` only for the release command. The repo's normal npm age gate can otherwise block the release lockfile refresh when the current workspace package version was published recently. Review any lockfile or shrinkwrap diffs the release creates before push.
-
-   The release script bumps all package versions, updates changelogs, regenerates release artifacts, runs `npm run check`, commits `Release vX.Y.Z`, tags `vX.Y.Z`, adds fresh `## [Unreleased]` changelog sections, commits `Add [Unreleased] section for next cycle`, then pushes `main` and the tag. Do not rerun the release script after a tag was pushed.
-
-4. **CI verifies and announces the npm release**: pushing the `vX.Y.Z` tag triggers `.github/workflows/build-binaries.yml`. The `publish-npm` job uses npm trusted publishing through GitHub Actions OIDC with environment `npm-publish`; no local `npm publish`, `npm whoami`, OTP, or WebAuthn flow is required. After publishing, `announce-pi-dev-release` verifies every public workspace package resolves at the exact release version and that its npm tarball is available, then writes the verified release marker to R2. `pi.dev/api/latest-version` reads that marker; it must never announce a release from npm before this job succeeds.
-
-5. **If CI publish or announcement fails**: inspect the failed job. The publish helper is idempotent and skips package versions already present on npm; the announcement job rechecks availability before updating the R2 marker. Rerun the failed job or workflow after fixing CI or transient npm issues. Do not rerun `npm run release:patch` or `npm run release:minor` for the same version.
+1. Fetch without changing the worktree.
+2. Review the exact upstream change and dependencies.
+3. Classify security, correctness, compatibility, feature, and maintenance impact.
+4. Cherry-pick or port only changes that support Pi-Tek.
+5. Run affected inherited tests and Pi-Tek adapter conformance checks.
+6. Record material architectural consequences in an ADR.
 
 ## User Override
 
-If the user's instructions conflict with any rule in this document, ask for explicit confirmation before overriding. Only then execute their instructions.
+If a user request conflicts with a repository rule, explain the conflict and request explicit confirmation before overriding it.
