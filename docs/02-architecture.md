@@ -35,6 +35,7 @@ packages/
 ├── policy
 ├── identity
 ├── plugin-sdk
+├── project-contracts
 ├── plugin-runtime
 ├── runtime-contracts
 ├── runtime-pi

@@ -341,6 +341,7 @@ packages/
 ├── pi-tek-runtime-contracts
 ├── pi-tek-runtime-pi
 ├── pi-tek-plugin-sdk
+├── pi-tek-project-contracts
 └── pi-tek-telemetry-contracts
 
 plugins/
@@ -358,6 +359,7 @@ Names remain subject to the repository naming decision, but ownership and depend
 | pi-tek-runtime-contracts | Runtime input, events, tool proposals, results, errors, limits |
 | pi-tek-runtime-pi | Translation to pi-agent-core and pi-ai |
 | pi-tek-plugin-sdk | Manifest, capability, tool, execution-context, and result contracts |
+| pi-tek-project-contracts | Project manifest versions and deterministic validation |
 | pi-tek-telemetry-contracts | Pi-Tek span vocabulary and data policy |
 | example-readonly | Demonstration project manifest and safe read capability |
 
@@ -369,6 +371,7 @@ pi-tek-api
 pi-tek-core
     ├── pi-tek-runtime-contracts
     ├── pi-tek-plugin-sdk
+    ├── pi-tek-project-contracts
     └── pi-tek-telemetry-contracts
 
 pi-tek-runtime-pi
@@ -413,13 +416,11 @@ The runtime boundary does not own:
 
 ## 10. Open Decisions Before Phase 1
 
-1. Final package naming convention and npm scope.
-2. Whether Phase 1 API uses an inherited HTTP dependency or adds a small new one.
-3. Whether Phase 1 state is process memory only or uses a disposable local adapter.
-4. Exact TypeScript schemas for runtime contracts and project manifest version 1.
-5. Whether generic pi-telemetry code is imported directly by adapters or initially forked into a Pi-Tek package.
-6. Pi-Tek-specific CI commands and release/version strategy.
-7. Removal timeline for inherited Pi product packages and workflows.
+1. Whether Phase 1 API uses an inherited HTTP dependency or adds a small new one.
+2. Whether Phase 1 state is process memory only or uses a disposable local adapter.
+3. Whether generic pi-telemetry code is imported directly by adapters or initially forked into a Pi-Tek package.
+4. Pi-Tek-specific CI commands and release/version strategy.
+5. Removal timeline for inherited Pi product packages and workflows.
 
 These decisions must be resolved only when needed for the next implementation checklist item.
 

@@ -32,6 +32,7 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 - [ADR-0003: Conversation-First Interaction](ADR/0003-conversation-first.md)
 - [ADR-0004: Pi-Tek as an Independent Product](ADR/0004-independent-product.md)
 - [ADR-0005: Centralized Project Integration](ADR/0005-centralized-project-integration.md)
+- [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
 
 ## Document Rules
 

@@ -71,6 +71,7 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [ADR-0001: Runtime Abstraction](ADR/0001-runtime-abstraction.md)
 - [ADR-0004: Independent Product](ADR/0004-independent-product.md)
 - [ADR-0005: Centralized Project Integration](ADR/0005-centralized-project-integration.md)
+- [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
 
 ### Dependencies and Open Questions
 
@@ -87,8 +88,8 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [x] Define documentation and agent working rules.
 - [x] Audit every inherited Pi package and classify it as reuse, wrap, replace, or retire.
 - [x] Define package ownership and dependency boundaries for Phase 1.
-- [ ] Define the minimum runtime-neutral TypeScript contracts.
-- [ ] Define the minimum project manifest and capability-registration contracts.
+- [x] Define the minimum runtime-neutral TypeScript contracts.
+- [x] Define the minimum project manifest and capability-registration contracts.
 - [ ] Define upstream adoption, attribution, and license-preservation checks.
 - [ ] Replace remaining upstream product identity in active development entry points and configuration where safe.
 - [x] Record unresolved implementation decisions required by Phase 1.
@@ -115,6 +116,8 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - 2026-08-07: README and AGENTS entry points rewritten for Pi-Tek; local documentation links validated.
 - 2026-08-07: Centralized project registration, OpenAPI discovery, progressive activation, and contract synchronization specified.
 - 2026-08-07: Inherited Pi packages audited and Phase 1 ownership, dependency, runtime, and migration boundaries documented.
+- 2026-08-07: Internal @pi-tek package naming accepted and dependency-free runtime, plugin, and project contract baselines implemented.
+- 2026-08-07: Nine focused contract tests passed, all three new packages passed isolated type checking, and the full repository check passed after local model data hydration.
 - Remaining checklist items require repository and package audit evidence.
 
 ### Exit Criteria
