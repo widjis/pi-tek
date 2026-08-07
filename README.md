@@ -55,6 +55,7 @@ The docs directory is the source of truth for product scope and architecture.
 - [Implementation roadmap](docs/10-implementation-roadmap.md)
 - [Coding standards](docs/11-coding-standards.md)
 - [Project integration](docs/12-project-integration.md)
+- [Inherited code audit](docs/13-inherited-code-audit.md)
 
 ## Repository State
 

@@ -66,6 +66,7 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [Architecture](02-architecture.md)
 - [Runtime Adapter](06-runtime-adapter.md)
 - [Project Integration](12-project-integration.md)
+- [Inherited Code Audit](13-inherited-code-audit.md)
 - [Coding Standards](11-coding-standards.md)
 - [ADR-0001: Runtime Abstraction](ADR/0001-runtime-abstraction.md)
 - [ADR-0004: Independent Product](ADR/0004-independent-product.md)
@@ -84,13 +85,13 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [x] Define Pi as the first replaceable runtime adapter.
 - [x] Define the target high-level architecture.
 - [x] Define documentation and agent working rules.
-- [ ] Audit every inherited Pi package and classify it as reuse, wrap, replace, or retire.
-- [ ] Define package ownership and dependency boundaries for Phase 1.
+- [x] Audit every inherited Pi package and classify it as reuse, wrap, replace, or retire.
+- [x] Define package ownership and dependency boundaries for Phase 1.
 - [ ] Define the minimum runtime-neutral TypeScript contracts.
 - [ ] Define the minimum project manifest and capability-registration contracts.
 - [ ] Define upstream adoption, attribution, and license-preservation checks.
 - [ ] Replace remaining upstream product identity in active development entry points and configuration where safe.
-- [ ] Record unresolved implementation decisions required by Phase 1.
+- [x] Record unresolved implementation decisions required by Phase 1.
 
 ### Expected Output
 
@@ -113,6 +114,7 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - 2026-08-07: Vision, architecture specifications, documentation index, and ADR-0001 through ADR-0005 created.
 - 2026-08-07: README and AGENTS entry points rewritten for Pi-Tek; local documentation links validated.
 - 2026-08-07: Centralized project registration, OpenAPI discovery, progressive activation, and contract synchronization specified.
+- 2026-08-07: Inherited Pi packages audited and Phase 1 ownership, dependency, runtime, and migration boundaries documented.
 - Remaining checklist items require repository and package audit evidence.
 
 ### Exit Criteria

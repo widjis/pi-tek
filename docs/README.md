@@ -23,6 +23,7 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 11. [Implementation Roadmap](10-implementation-roadmap.md)
 12. [Coding Standards](11-coding-standards.md)
 13. [Project Integration](12-project-integration.md)
+14. [Inherited Code Audit](13-inherited-code-audit.md)
 
 ## Architecture Decision Records
 
