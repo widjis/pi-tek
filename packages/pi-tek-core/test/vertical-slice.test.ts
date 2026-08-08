@@ -8,6 +8,7 @@ import {
 	ConversationService,
 	InMemoryAuditSink,
 	InMemoryConversationRepository,
+	InMemoryTelemetrySink,
 	PhaseOnePolicyEngine,
 	PluginRegistry,
 	registerProject,
@@ -27,11 +28,21 @@ async function setup(roles = ["example:status:read"], runtime = new Deterministi
 	await plugins.discover([createExampleReadonlyPlugin(() => executions++)]);
 	const repository = new InMemoryConversationRepository();
 	const audit = new InMemoryAuditSink();
-	const service = new ConversationService(runtime, repository, plugins, new PhaseOnePolicyEngine(), project, audit);
+	const telemetry = new InMemoryTelemetrySink();
+	const service = new ConversationService(
+		runtime,
+		repository,
+		plugins,
+		new PhaseOnePolicyEngine(),
+		project,
+		audit,
+		telemetry,
+	);
 	return {
 		service,
 		repository,
 		audit,
+		telemetry,
 		actor: { id: "user-1", tenantId: "tenant-1", roles, authenticationLevel: "strong" },
 		executions: () => executions,
 	};
@@ -67,6 +78,14 @@ test("authorized request validates, executes, audits, and preserves task continu
 	assert.deepEqual(
 		context.audit.events.filter((event) => event.type === "policy.decided").map((event) => event.data.outcome),
 		["ALLOW"],
+	);
+	assert.equal(
+		context.telemetry.events.some((event) => event.name === "tool.completed"),
+		true,
+	);
+	assert.equal(
+		context.telemetry.events.every((event) => event.traceId.length > 0),
+		true,
 	);
 });
 

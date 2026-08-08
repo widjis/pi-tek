@@ -1,7 +1,7 @@
 # Pi-Tek Implementation Roadmap
 
 **Status:** Active
-**Current phase:** Phase 1 — Core Vertical Slice
+**Current phase:** Phase 1 — Core Vertical Slice (complete)
 **Last reviewed:** 2026-08-08
 
 ## Purpose
@@ -42,7 +42,7 @@ Individual checklist items use:
 | Phase | Name | Status | Depends on |
 | --- | --- | --- | --- |
 | 0 | Independence Baseline | Complete | None |
-| 1 | Core Vertical Slice | In progress | Phase 0 |
+| 1 | Core Vertical Slice | Complete | Phase 0 |
 | 2 | Platform Foundations | Not started | Phase 1 |
 | 3 | ICT Helpdesk Pilot | Not started | Phase 2 |
 | 4 | Multimodal and Knowledge | Not started | Phase 2 |
@@ -133,7 +133,7 @@ Phase 0 is complete when Pi-Tek code can be added through owned contracts withou
 
 ## Phase 1 — Core Vertical Slice
 
-**Status:** In progress
+**Status:** Complete
 
 ### Objective
 
@@ -159,14 +159,14 @@ Prove one complete, safe conversational tool round trip through Pi-Tek-owned con
 ### Checklist
 
 - [x] Create Pi-Tek core and runtime-contract packages.
-- [ ] Implement the Pi runtime adapter behind those contracts.
+- [x] Implement the Pi runtime adapter behind those contracts.
 - [x] Implement an HTTP conversation endpoint.
 - [x] Implement session continuity for a second message.
 - [x] Implement plugin discovery for one read-only demonstration plugin.
 - [x] Register the demonstration project and capability from a validated local manifest.
 - [x] Implement schema validation and policy preflight.
 - [x] Implement a deterministic fake-model test path.
-- [ ] Emit structured audit and telemetry events. (Structured audit events implemented; telemetry adapter remains.)
+- [x] Emit structured audit and telemetry events.
 - [x] Document the initial HTTP contract.
 - [x] Add focused unit, integration, cancellation, and denial tests.
 
@@ -188,9 +188,11 @@ An HTTP-accessible vertical slice in which a contextual conversation proposes an
 
 - 2026-08-08: Added Pi-Tek Core, deterministic runtime fake, Node HTTP API, and the example read-only plugin as private packages.
 - 2026-08-08: Registered the example project through the version 1 manifest validator and published the development OpenAPI contract.
-- 2026-08-08: Eight focused tests passed for ordinary conversation, authorized execution, manifest registration, continuity, denial, invalid arguments, cancellation, trusted HTTP identity, and unauthenticated rejection.
-- 2026-08-08: The repository check passed across 1,057 files after formatting the new implementation.
-- The current executable vertical slice uses the conformance fake. The Pi adapter and structured telemetry remain required before Phase 1 exit.
+- 2026-08-08: Ten focused tests passed for ordinary conversation, authorized execution, manifest registration, continuity, denial, invalid arguments, cancellation, trusted HTTP identity, unauthenticated rejection, Pi tool translation, and fail-fast Pi cancellation.
+- 2026-08-08: Added the Pi runtime adapter with injected model resolution and provider streaming, runtime-neutral event translation, external policy/tool-result handoff, limits, usage mapping, and portable terminal outcomes.
+- 2026-08-08: Structured audit and telemetry sinks emit correlated events without importing Pi types.
+- 2026-08-08: The repository check passed across 1,059 files after the completed Phase 1 implementation.
+- The executable Core tests use the deterministic conformance fake, while adapter tests exercise the same runtime contracts through a network-free Pi stream.
 
 ### Exit Criteria
 

@@ -1,0 +1,18 @@
+{
+	"name": "@pi-tek/runtime-pi",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json",
+		"test": "tsx --test test/*.test.ts"
+	},
+	"dependencies": {
+		"@earendil-works/pi-agent-core": "^0.84.0",
+		"@earendil-works/pi-ai": "^0.84.0",
+		"@pi-tek/runtime-contracts": "0.1.0",
+		"typebox": "1.3.7"
+	},
+	"engines": { "node": ">=22.19.0" }
+}

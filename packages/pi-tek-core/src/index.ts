@@ -65,6 +65,28 @@ export class InMemoryAuditSink implements AuditSink {
 	}
 }
 
+export interface TelemetryEvent {
+	name: AuditEvent["type"];
+	traceId: string;
+	conversationId: string;
+	taskId: string;
+	attributes: JsonObject;
+	timestamp: string;
+}
+
+export interface TelemetrySink {
+	record(event: TelemetryEvent): void | Promise<void>;
+}
+
+export class InMemoryTelemetrySink implements TelemetrySink {
+	readonly events: TelemetryEvent[] = [];
+	record(event: TelemetryEvent): void {
+		this.events.push(structuredClone(event));
+	}
+}
+
+const NOOP_TELEMETRY: TelemetrySink = { record: () => undefined };
+
 export class PluginRegistry {
 	readonly #tools = new Map<string, PluginTool>();
 
@@ -152,6 +174,7 @@ export class ConversationService {
 	readonly #policy: PhaseOnePolicyEngine;
 	readonly #project: ProjectManifestV1;
 	readonly #audit: AuditSink;
+	readonly #telemetry: TelemetrySink;
 
 	constructor(
 		runtime: RuntimeAdapter,
@@ -160,6 +183,7 @@ export class ConversationService {
 		policy: PhaseOnePolicyEngine,
 		project: ProjectManifestV1,
 		audit: AuditSink,
+		telemetry: TelemetrySink = NOOP_TELEMETRY,
 	) {
 		this.#runtime = runtime;
 		this.#repository = repository;
@@ -167,6 +191,7 @@ export class ConversationService {
 		this.#policy = policy;
 		this.#project = project;
 		this.#audit = audit;
+		this.#telemetry = telemetry;
 	}
 
 	async handle(request: ConversationRequest): Promise<ConversationResponse> {
@@ -302,20 +327,31 @@ export class ConversationService {
 		});
 	}
 
-	private emit(
+	private async emit(
 		type: AuditEvent["type"],
 		traceId: string,
 		conversation: ConversationRecord,
 		data: JsonObject,
-	): void | Promise<void> {
-		return this.#audit.emit({
-			type,
-			traceId,
-			conversationId: conversation.id,
-			taskId: conversation.taskId,
-			data,
-			createdAt: new Date().toISOString(),
-		});
+	): Promise<void> {
+		const createdAt = new Date().toISOString();
+		await Promise.all([
+			this.#audit.emit({
+				type,
+				traceId,
+				conversationId: conversation.id,
+				taskId: conversation.taskId,
+				data,
+				createdAt,
+			}),
+			this.#telemetry.record({
+				name: type,
+				traceId,
+				conversationId: conversation.id,
+				taskId: conversation.taskId,
+				attributes: data,
+				timestamp: createdAt,
+			}),
+		]);
 	}
 }
 

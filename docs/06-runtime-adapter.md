@@ -47,6 +47,8 @@ The runtime never executes enterprise tools directly. A proposal is validated by
 
 The first adapter may use Pi's agent core, model abstraction, streaming events, context transformation, tool preflight hooks, cancellation, and telemetry. Pi messages and tool types are translated at the adapter boundary and do not leak into Pi-Tek domain packages.
 
+The Phase 1 implementation lives in `@pi-tek/runtime-pi`. Model resolution, provider streaming, and key resolution are injected by trusted composition code. Pi executes only adapter-local proxy tools: each proxy publishes a runtime-neutral proposal and waits for the policy-governed Pi-Tek tool result before Pi may continue.
+
 ## Portability Requirements
 
 - Conversation state is stored in Pi-Tek format.
