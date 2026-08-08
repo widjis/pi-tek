@@ -1,0 +1,27 @@
+{
+	"name": "@pi-tek/core",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json",
+		"test": "tsx --test test/*.test.ts"
+	},
+	"dependencies": {
+		"@pi-tek/plugin-sdk": "0.1.0",
+		"@pi-tek/project-contracts": "0.1.0",
+		"@pi-tek/runtime-contracts": "0.1.0"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

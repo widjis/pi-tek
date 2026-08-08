@@ -36,6 +36,10 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 - [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
 - [ADR-0007: Phase 1 HTTP and State Strategy](ADR/0007-phase-one-http-and-state.md)
 
+## API Contract
+
+- [Pi-Tek OpenAPI](openapi.yaml)
+
 ## Document Rules
 
 - Documentation is written in English.

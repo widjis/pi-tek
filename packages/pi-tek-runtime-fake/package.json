@@ -1,0 +1,12 @@
+{
+	"name": "@pi-tek/runtime-fake",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json"
+	},
+	"dependencies": { "@pi-tek/runtime-contracts": "0.1.0" },
+	"engines": { "node": ">=22.19.0" }
+}

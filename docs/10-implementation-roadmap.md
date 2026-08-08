@@ -158,17 +158,17 @@ Prove one complete, safe conversational tool round trip through Pi-Tek-owned con
 
 ### Checklist
 
-- [ ] Create Pi-Tek core and runtime-contract packages.
+- [x] Create Pi-Tek core and runtime-contract packages.
 - [ ] Implement the Pi runtime adapter behind those contracts.
-- [ ] Implement an HTTP conversation endpoint.
-- [ ] Implement session continuity for a second message.
-- [ ] Implement plugin discovery for one read-only demonstration plugin.
-- [ ] Register the demonstration project and capability from a validated local manifest.
-- [ ] Implement schema validation and policy preflight.
-- [ ] Implement a deterministic fake-model test path.
-- [ ] Emit structured audit and telemetry events.
-- [ ] Document the initial HTTP contract.
-- [ ] Add focused unit, integration, cancellation, and denial tests.
+- [x] Implement an HTTP conversation endpoint.
+- [x] Implement session continuity for a second message.
+- [x] Implement plugin discovery for one read-only demonstration plugin.
+- [x] Register the demonstration project and capability from a validated local manifest.
+- [x] Implement schema validation and policy preflight.
+- [x] Implement a deterministic fake-model test path.
+- [ ] Emit structured audit and telemetry events. (Structured audit events implemented; telemetry adapter remains.)
+- [x] Document the initial HTTP contract.
+- [x] Add focused unit, integration, cancellation, and denial tests.
 
 ### Expected Output
 
@@ -186,7 +186,11 @@ An HTTP-accessible vertical slice in which a contextual conversation proposes an
 
 ### Evidence
 
-No evidence recorded.
+- 2026-08-08: Added Pi-Tek Core, deterministic runtime fake, Node HTTP API, and the example read-only plugin as private packages.
+- 2026-08-08: Registered the example project through the version 1 manifest validator and published the development OpenAPI contract.
+- 2026-08-08: Eight focused tests passed for ordinary conversation, authorized execution, manifest registration, continuity, denial, invalid arguments, cancellation, trusted HTTP identity, and unauthenticated rejection.
+- 2026-08-08: The repository check passed across 1,057 files after formatting the new implementation.
+- The current executable vertical slice uses the conformance fake. The Pi adapter and structured telemetry remain required before Phase 1 exit.
 
 ### Exit Criteria
 

@@ -57,6 +57,7 @@ The docs directory is the source of truth for product scope and architecture.
 - [Project integration](docs/12-project-integration.md)
 - [Inherited code audit](docs/13-inherited-code-audit.md)
 - [Upstream adoption and attribution](docs/14-upstream-adoption.md)
+- [Development API contract](docs/openapi.yaml)
 
 ## Repository State
 

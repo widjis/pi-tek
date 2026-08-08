@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"project": {
+		"id": "pi-tek-example",
+		"name": "Pi-Tek Example",
+		"description": "Phase 1 deterministic demonstration project."
+	},
+	"ownership": {
+		"team": "Pi-Tek Platform",
+		"contact": "platform-owner"
+	},
+	"integration": {
+		"openapi": { "path": "../../docs/openapi.yaml" }
+	},
+	"capabilities": [
+		{
+			"operationId": "example.status.get",
+			"enabled": true,
+			"risk": "READ"
+		}
+	],
+	"dataPolicy": {
+		"modelVisible": ["service", "status"],
+		"restricted": []
+	}
+}
