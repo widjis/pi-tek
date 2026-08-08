@@ -25,6 +25,8 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 13. [Project Integration](12-project-integration.md)
 14. [Inherited Code Audit](13-inherited-code-audit.md)
 15. [Upstream Adoption and Attribution](14-upstream-adoption.md)
+16. [Channel Adapters](15-channel-adapters.md)
+17. [Identity, Approval, and Execution Foundations](16-identity-approval-execution.md)
 
 ## Architecture Decision Records
 
@@ -35,6 +37,7 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 - [ADR-0005: Centralized Project Integration](ADR/0005-centralized-project-integration.md)
 - [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
 - [ADR-0007: Phase 1 HTTP and State Strategy](ADR/0007-phase-one-http-and-state.md)
+- [ADR-0008: Channel Extension Boundary](ADR/0008-channel-extension-boundary.md)
 
 ## API Contract
 

@@ -9,6 +9,7 @@
 		"test": "tsx --test test/*.test.ts"
 	},
 	"dependencies": {
+		"@pi-tek/channel-contracts": "0.1.0",
 		"@pi-tek/core": "0.1.0",
 		"@pi-tek/plugin-sdk": "0.1.0"
 	},

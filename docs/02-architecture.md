@@ -34,11 +34,17 @@ packages/
 ├── planning
 ├── policy
 ├── identity
+├── approval
+├── execution
 ├── plugin-sdk
 ├── project-contracts
 ├── plugin-runtime
 ├── runtime-contracts
 ├── runtime-pi
+├── channel-contracts
+├── channel-cli
+├── channel-telegram
+├── channel-whatsapp
 ├── multimodal
 ├── protocol
 └── telemetry

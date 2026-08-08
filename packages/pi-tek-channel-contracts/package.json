@@ -1,0 +1,12 @@
+{
+	"name": "@pi-tek/channel-contracts",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json",
+		"test": "node --test test/*.test.ts"
+	},
+	"engines": { "node": ">=22.19.0" }
+}

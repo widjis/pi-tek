@@ -1,8 +1,36 @@
 import { createServer as createNodeServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import type { ChannelMessageHandler, ChannelSenderBinding, OutboundChannelMessage } from "@pi-tek/channel-contracts";
 import { ConversationInputError, type ConversationService } from "@pi-tek/core";
 import type { ToolActor } from "@pi-tek/plugin-sdk";
 
 export type ActorResolver = (request: IncomingMessage) => Promise<ToolActor | undefined> | ToolActor | undefined;
+export type ChannelActorResolver = (
+	sender: ChannelSenderBinding,
+) => Promise<ToolActor | undefined> | ToolActor | undefined;
+
+export function createConversationChannelHandler(
+	service: ConversationService,
+	resolveActor: ChannelActorResolver,
+): ChannelMessageHandler {
+	const conversations = new Map<string, string>();
+	return async (message): Promise<OutboundChannelMessage | undefined> => {
+		const actor = await resolveActor(message.sender);
+		if (!actor) return undefined;
+		const bindingKey = `${message.channel}:${message.externalConversationId}`;
+		const result = await service.handle({
+			...(conversations.has(bindingKey) ? { conversationId: conversations.get(bindingKey) } : {}),
+			message: message.text,
+			actor,
+		});
+		conversations.set(bindingKey, result.conversationId);
+		return {
+			channel: message.channel,
+			externalConversationId: message.externalConversationId,
+			text: result.text,
+			replyToExternalMessageId: message.externalMessageId,
+		};
+	};
+}
 
 export function createPiTekServer(service: ConversationService, resolveActor: ActorResolver): Server {
 	return createNodeServer(async (request, response) => {

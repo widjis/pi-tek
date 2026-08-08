@@ -1,7 +1,7 @@
 # Pi-Tek Implementation Roadmap
 
 **Status:** Active
-**Current phase:** Phase 1 — Core Vertical Slice (complete)
+**Current phase:** Phase 2 — Platform Foundations
 **Last reviewed:** 2026-08-08
 
 ## Purpose
@@ -43,7 +43,7 @@ Individual checklist items use:
 | --- | --- | --- | --- |
 | 0 | Independence Baseline | Complete | None |
 | 1 | Core Vertical Slice | Complete | Phase 0 |
-| 2 | Platform Foundations | Not started | Phase 1 |
+| 2 | Platform Foundations | In progress | Phase 1 |
 | 3 | ICT Helpdesk Pilot | Not started | Phase 2 |
 | 4 | Multimodal and Knowledge | Not started | Phase 2 |
 | 5 | Coding Agent | Not started | Phases 1 and 2 |
@@ -202,7 +202,7 @@ All checks pass through Pi-Tek contracts, no plugin imports Pi runtime types, an
 
 ## Phase 2 — Platform Foundations
 
-**Status:** Not started
+**Status:** In progress
 
 ### Objective
 
@@ -228,6 +228,7 @@ Turn the vertical slice into a durable, permission-aware platform foundation sui
 
 - [ ] Add durable conversation, task, and event storage.
 - [ ] Add identity, tenant, role, and channel binding.
+- [x] Define the channel contract and add development-grade CLI, Telegram, and WhatsApp adapters.
 - [ ] Add approval lifecycle with exact-action binding and expiry.
 - [ ] Add worker execution, cancellation, retry, and idempotency.
 - [ ] Add plugin lifecycle, health, compatibility, and configuration.
@@ -254,7 +255,11 @@ A durable Pi-Tek platform in which authenticated users can run policy-controlled
 
 ### Evidence
 
-No evidence recorded.
+- 2026-08-08: Added versioned channel contracts and separate CLI, Telegram, and WhatsApp adapter packages.
+- 2026-08-08: Channel adapters normalize external identity without granting Pi-Tek actor roles; production identity binding remains open.
+- 2026-08-08: Fourteen focused channel and API tests passed, and the repository check passed across 1,067 files.
+- 2026-08-08: Added repository-port foundations for exact channel identity binding, exact-action approval with expiry and execution counts, and tenant-scoped idempotent execution.
+- 2026-08-08: Ten focused identity, approval, and execution tests passed, and the repository check passed across 1,073 files.
 
 ### Exit Criteria
 
