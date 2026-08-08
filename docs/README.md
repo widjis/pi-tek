@@ -24,6 +24,7 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 12. [Coding Standards](11-coding-standards.md)
 13. [Project Integration](12-project-integration.md)
 14. [Inherited Code Audit](13-inherited-code-audit.md)
+15. [Upstream Adoption and Attribution](14-upstream-adoption.md)
 
 ## Architecture Decision Records
 
@@ -33,6 +34,7 @@ This directory is the authoritative starting point for Pi-Tek product and archit
 - [ADR-0004: Pi-Tek as an Independent Product](ADR/0004-independent-product.md)
 - [ADR-0005: Centralized Project Integration](ADR/0005-centralized-project-integration.md)
 - [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
+- [ADR-0007: Phase 1 HTTP and State Strategy](ADR/0007-phase-one-http-and-state.md)
 
 ## Document Rules
 

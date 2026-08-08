@@ -1,8 +1,8 @@
 # Pi-Tek Implementation Roadmap
 
 **Status:** Active
-**Current phase:** Phase 0 — Independence Baseline
-**Last reviewed:** 2026-08-07
+**Current phase:** Phase 1 — Core Vertical Slice
+**Last reviewed:** 2026-08-08
 
 ## Purpose
 
@@ -41,8 +41,8 @@ Individual checklist items use:
 
 | Phase | Name | Status | Depends on |
 | --- | --- | --- | --- |
-| 0 | Independence Baseline | In progress | None |
-| 1 | Core Vertical Slice | Not started | Phase 0 |
+| 0 | Independence Baseline | Complete | None |
+| 1 | Core Vertical Slice | In progress | Phase 0 |
 | 2 | Platform Foundations | Not started | Phase 1 |
 | 3 | ICT Helpdesk Pilot | Not started | Phase 2 |
 | 4 | Multimodal and Knowledge | Not started | Phase 2 |
@@ -53,7 +53,7 @@ Individual checklist items use:
 
 ## Phase 0 — Independence Baseline
 
-**Status:** In progress
+**Status:** Complete
 
 ### Objective
 
@@ -67,17 +67,19 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [Runtime Adapter](06-runtime-adapter.md)
 - [Project Integration](12-project-integration.md)
 - [Inherited Code Audit](13-inherited-code-audit.md)
+- [Upstream Adoption and Attribution](14-upstream-adoption.md)
 - [Coding Standards](11-coding-standards.md)
 - [ADR-0001: Runtime Abstraction](ADR/0001-runtime-abstraction.md)
 - [ADR-0004: Independent Product](ADR/0004-independent-product.md)
 - [ADR-0005: Centralized Project Integration](ADR/0005-centralized-project-integration.md)
 - [ADR-0006: Package Naming and Contract Ownership](ADR/0006-package-naming-and-contract-ownership.md)
+- [ADR-0007: Phase 1 HTTP and State Strategy](ADR/0007-phase-one-http-and-state.md)
 
 ### Dependencies and Open Questions
 
-- The inherited package ownership audit has not been completed.
-- Final Pi-Tek package names remain provisional until the audit.
-- The initial persistence, queue, and deployment technologies are intentionally undecided.
+- Production persistence, queue, and deployment technologies remain Phase 2 decisions.
+- Public npm publishing for the internal @pi-tek scope is not configured.
+- Removal timing for inherited Pi packages remains dependency-driven.
 
 ### Checklist
 
@@ -90,8 +92,8 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - [x] Define package ownership and dependency boundaries for Phase 1.
 - [x] Define the minimum runtime-neutral TypeScript contracts.
 - [x] Define the minimum project manifest and capability-registration contracts.
-- [ ] Define upstream adoption, attribution, and license-preservation checks.
-- [ ] Replace remaining upstream product identity in active development entry points and configuration where safe.
+- [x] Define upstream adoption, attribution, and license-preservation checks.
+- [x] Replace remaining upstream product identity in active development entry points and configuration where safe.
 - [x] Record unresolved implementation decisions required by Phase 1.
 
 ### Expected Output
@@ -118,7 +120,10 @@ Create a coherent Pi-Tek product boundary so new Pi-Tek code can be added withou
 - 2026-08-07: Inherited Pi packages audited and Phase 1 ownership, dependency, runtime, and migration boundaries documented.
 - 2026-08-07: Internal @pi-tek package naming accepted and dependency-free runtime, plugin, and project contract baselines implemented.
 - 2026-08-07: Nine focused contract tests passed, all three new packages passed isolated type checking, and the full repository check passed after local model data hydration.
-- Remaining checklist items require repository and package audit evidence.
+- 2026-08-08: Node HTTP and process-local in-memory state accepted for the Phase 1 vertical slice.
+- 2026-08-08: Upstream adoption, attribution, license, dependency, and verification controls documented.
+- 2026-08-08: Root workspace identity changed to Pi-Tek while inherited package identities remain intentionally preserved.
+- Phase 0 architecture challenges were reviewed against the dependency audit and contract conformance fake; no Pi types enter plugin or Core contracts.
 
 ### Exit Criteria
 
@@ -128,7 +133,7 @@ Phase 0 is complete when Pi-Tek code can be added through owned contracts withou
 
 ## Phase 1 — Core Vertical Slice
 
-**Status:** Not started
+**Status:** In progress
 
 ### Objective
 
@@ -148,8 +153,8 @@ Prove one complete, safe conversational tool round trip through Pi-Tek-owned con
 ### Dependencies and Open Questions
 
 - Phase 0 package ownership and runtime contracts.
-- Choice of the smallest HTTP framework or reuse of an inherited server package.
-- Initial in-memory versus durable session state for the proof.
+- Node.js built-in HTTP is selected for the vertical slice.
+- Process-local in-memory session state is selected for the proof and is not production-capable.
 
 ### Checklist
 
